@@ -55,6 +55,8 @@ export class World {
     const mesh = CreateCapsule(`player:${player.id}`, { height: 2, radius: 0.5 }, this.scene);
     const material = new StandardMaterial(`mat:${player.id}`, this.scene);
     material.diffuseColor = colorFor(player.id);
+    // Colour is assigned once and never changes, so freeze to skip dirty checks.
+    material.freeze();
     mesh.material = material;
     mesh.position = new Vector3(player.position.x, player.position.y, player.position.z);
     this.avatars.set(player.id, mesh);

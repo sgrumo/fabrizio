@@ -7,6 +7,10 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
+  // WebGPU + top-level await (engine init) require a modern baseline.
+  build: {
+    target: "esnext",
+  },
   server: {
     port: 5173,
     proxy: {

@@ -1,5 +1,6 @@
 import "@/styles.css";
 import { Announcer } from "@/a11y/announcer";
+import { createEngine } from "@/game/engine";
 import { bindKeyboard } from "@/game/input";
 import { createScene } from "@/game/scene";
 import { World } from "@/game/world";
@@ -11,7 +12,8 @@ if (!(canvas instanceof HTMLCanvasElement)) {
 }
 
 const announcer = Announcer.fromDom();
-const game = createScene(canvas);
+const engine = await createEngine(canvas);
+const game = createScene(engine);
 const world = new World(game.scene);
 const connection = connect(world, announcer);
 
