@@ -1,4 +1,4 @@
-# Averziano Client
+# Fabrizio Client
 
 Lightweight, accessible MMO client. **Vite + TypeScript + Babylon.js**, talking
 to the Phoenix backend over **Channels + Presence**. Validation with **Zod**,

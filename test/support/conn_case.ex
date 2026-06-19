@@ -1,21 +1,21 @@
-defmodule AverzianoWeb.ConnCase do
+defmodule FabrizioWeb.ConnCase do
   use ExUnit.CaseTemplate
 
   using do
     quote do
-      @endpoint AverzianoWeb.Endpoint
+      @endpoint FabrizioWeb.Endpoint
 
-      use AverzianoWeb, :verified_routes
+      use FabrizioWeb, :verified_routes
 
       import Plug.Conn
       import Phoenix.ConnTest
-      import AverzianoWeb.ConnCase
-      import Averziano.Factory
+      import FabrizioWeb.ConnCase
+      import Fabrizio.Factory
     end
   end
 
   setup tags do
-    Averziano.DataCase.setup_sandbox(tags)
+    Fabrizio.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
   end
 

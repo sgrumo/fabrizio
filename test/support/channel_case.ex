@@ -1,17 +1,17 @@
-defmodule AverzianoWeb.ChannelCase do
+defmodule FabrizioWeb.ChannelCase do
   use ExUnit.CaseTemplate
 
   using do
     quote do
       import Phoenix.ChannelTest
-      import AverzianoWeb.ChannelCase
+      import FabrizioWeb.ChannelCase
 
-      @endpoint AverzianoWeb.Endpoint
+      @endpoint FabrizioWeb.Endpoint
     end
   end
 
   setup tags do
-    Averziano.DataCase.setup_sandbox(tags)
+    Fabrizio.DataCase.setup_sandbox(tags)
     :ok
   end
 end

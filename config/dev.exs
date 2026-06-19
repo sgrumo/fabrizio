@@ -1,26 +1,26 @@
 import Config
 
-config :averziano, Averziano.Repo,
+config :fabrizio, Fabrizio.Repo,
   username: "postgres",
   password: "postgres",
   hostname: "localhost",
-  database: "averziano_dev",
+  database: "fabrizio_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
 
-config :averziano, AverzianoWeb.Endpoint,
+config :fabrizio, FabrizioWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: "kkSsaLR2kZRrxV2xp0d7HHWxF/3Zk+ex0LtCGCSGu1LG8JWf+9rdajnx3Xm/kLZP",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:averziano, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:averziano, ~w(--watch)]}
+    esbuild: {Esbuild, :install_and_run, [:fabrizio, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:fabrizio, ~w(--watch)]}
   ]
 
-config :averziano, dev_routes: true
+config :fabrizio, dev_routes: true
 
 config :logger, :default_formatter, format: "[$level] $message\n"
 
