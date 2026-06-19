@@ -24,7 +24,7 @@ Phoenix 1.8 template repository with JSON API + LiveView, PostgreSQL, and produc
 Start the database:
 
 ```bash
-make up
+task up
 ```
 
 Install dependencies, create the database, run migrations, and install assets:
@@ -161,13 +161,19 @@ mix ecto.migrate             # Run pending migrations
 mix ecto.reset               # Drop + recreate + seed
 ```
 
-### Makefile
+### Taskfile
+
+Requires [go-task](https://taskfile.dev) (`brew install go-task`).
 
 ```bash
-make up       # Start Docker Postgres
-make down     # Stop Docker Postgres
-make dev-api  # Start infra + setup + dev server
-make test     # Start infra + run tests
+task              # List all available tasks
+task up           # Start Docker Postgres
+task down         # Stop Docker Postgres
+task dev-api      # Start infra + setup + dev server
+task test         # Start infra + run tests
+task dev          # Run backend + frontend dev servers together
+task app:dev      # Start the Vite frontend dev server
+task app:build    # Type-check and build the frontend
 ```
 
 ### Precommit

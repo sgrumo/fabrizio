@@ -20,8 +20,9 @@ Averziano is a Phoenix 1.8 application (JSON API + LiveView) backed by PostgreSQ
 - `mix ecto.migrate` / `mix ecto.reset` — run migrations / drop + recreate
 - `mix credo --strict` — static analysis
 - `mix dialyzer` — type checking (first run builds PLT, takes a while)
-- `make up` / `make down` — start/stop Docker Postgres
-- `make dev-api` — start infra + setup + dev server
+- `task up` / `task down` — start/stop Docker Postgres
+- `task dev-api` — start infra + setup + dev server
+- `task --list` — list all available tasks (see `Taskfile.yml`)
 
 ## Architecture
 

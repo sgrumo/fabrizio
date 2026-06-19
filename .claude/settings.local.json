@@ -10,7 +10,14 @@
       "Bash(pnpm build *)",
       "Bash(pnpm add *)",
       "Bash(pnpm typecheck *)",
-      "Bash(timeout 8 pnpm dev)"
+      "Bash(timeout 8 pnpm dev)",
+      "Bash(task --version)",
+      "Bash(node -e \"const yaml=require\\('app/node_modules/.pnpm'\\).toString;\")",
+      "Bash(python3 -c \"import yaml,sys; yaml.safe_load\\(open\\('Taskfile.yml'\\)\\); print\\('Taskfile.yml: valid YAML'\\)\")",
+      "Bash(node -e \"const fs=require\\('fs'\\);const s=fs.readFileSync\\('Taskfile.yml','utf8'\\);console.log\\('lines:',s.split\\('\\\\n'\\).length,'- basic read OK'\\)\")",
+      "Bash(xargs -I{} node -e \"const y=require\\('{}'\\); y.load\\(require\\('fs'\\).readFileSync\\('Taskfile.yml','utf8'\\)\\); console.log\\('valid YAML, parsed OK'\\)\")",
+      "Bash(pip3 install *)",
+      "Bash(python3 -c \"import yaml; t=yaml.safe_load\\(open\\('Taskfile.yml'\\)\\); print\\('tasks:', list\\(t['tasks'].keys\\(\\)\\)\\)\")"
     ]
   }
 }

@@ -1,0 +1,100 @@
+version: "3"
+
+silent: true
+
+vars:
+  APP_DIR: app
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  # --- Infrastructure ---------------------------------------------------------
+
+  up:
+    desc: Start Docker Postgres
+    cmds:
+      - docker compose up -d
+
+  down:
+    desc: Stop Docker Postgres
+    cmds:
+      - docker compose down
+
+  # --- Backend (Phoenix) ------------------------------------------------------
+
+  setup:
+    desc: Install deps, create DB, migrate, seed, install assets
+    deps: [up]
+    cmds:
+      - mix setup
+
+  server:
+    desc: Start the Phoenix server (localhost:4000)
+    deps: [up]
+    cmds:
+      - mix phx.server
+
+  dev-api:
+    desc: Start infra, set up, and run the Phoenix server
+    deps: [up]
+    cmds:
+      - mix setup
+      - mix phx.server
+
+  test:
+    desc: Run the backend test suite
+    deps: [up]
+    cmds:
+      - mix test
+
+  checklist:
+    desc: Format check, Credo, compile (warnings-as-errors), and test
+    deps: [up]
+    cmds:
+      - mix format --check-formatted
+      - mix credo --strict
+      - mix compile --warning-as-errors
+      - mix test
+
+  # --- Frontend (Vite + Babylon.js) ------------------------------------------
+
+  app:install:
+    desc: Install frontend dependencies
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - pnpm install
+
+  app:dev:
+    desc: Start the Vite dev server (localhost:5173)
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - pnpm dev
+
+  app:build:
+    desc: Type-check and build the frontend for production
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - pnpm build
+
+  app:typecheck:
+    desc: Type-check the frontend
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - pnpm typecheck
+
+  app:format:
+    desc: Format the frontend with Prettier
+    dir: "{{.APP_DIR}}"
+    cmds:
+      - pnpm format
+
+  # --- Combined ---------------------------------------------------------------
+
+  dev:
+    desc: Run backend and frontend dev servers together
+    deps:
+      - dev-api
+      - app:dev
