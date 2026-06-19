@@ -2,7 +2,15 @@
   "permissions": {
     "allow": [
       "Bash(mix:*)",
-      "Bash(elixir --version)"
+      "Bash(elixir --version)",
+      "Bash(pnpm --version)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm approve-builds *)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(pnpm build *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm typecheck *)",
+      "Bash(timeout 8 pnpm dev)"
     ]
   }
 }
